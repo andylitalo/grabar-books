@@ -1,0 +1,69 @@
+# The guard's backstop (grabar-ocr docs/backlog/multi_book_repo.md, "The guard"; MR-8):
+# grabar-ocr's books.public_check on the pushed commits, in its --no-private mode (no
+# private clone here, so rule 7 is skipped; rules 1-6 and 8 run). It runs after the push,
+# so it isn't the gate: the pre-push hook (.githooks/pre-push) is. No secrets, no key.
+# An annotated tag's message is checked by the local hook, not by this Action.
+name: public check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo, with its history
+        uses: actions/checkout@v5
+        with:
+          path: grabar-books
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out grabar-ocr at main
+        uses: actions/checkout@v5
+        with:
+          repository: andylitalo/grabar-ocr
+          ref: main
+          path: grabar-ocr
+          persist-credentials: false
+
+      - name: Set up Python (the check is stdlib only)
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Check the pushed commits
+        working-directory: grabar-ocr
+        env:
+          EVENT: ${{ github.event_name }}
+          DELETED: ${{ github.event.deleted }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          books=../grabar-books
+          if [ "$EVENT" = pull_request ]; then
+            tip=$PR_HEAD
+            base=$PR_BASE
+          elif [ "$DELETED" = true ]; then
+            echo "a deleted ref: no commit to check"
+            exit 0
+          else
+            tip=$AFTER
+            base=$BEFORE
+          fi
+          # A new branch or tag, or a base that isn't here (a force push): every commit
+          # the tip holds.
+          range=$tip
+          if [ -n "$base" ] && ! printf '%s' "$base" | grep -Eq '^0+$' \
+              && git -C "$books" cat-file -e "$base^{commit}" 2>/dev/null; then
+            range=$base..$tip
+          fi
+          echo "checking $range"
+          python -m books.public_check --no-private --repo "$books" --range "$range"

@@ -1,0 +1,44 @@
+# Machine-written data: GitHub collapses these in PR diffs and leaves them out of
+# language stats (linguist-generated). Git still stores and diffs them normally.
+# Hand-made data (the line-seg reviews) stays visible on purpose. These are grabar-ocr's
+# own patterns (its .gitattributes), under each book's folder.
+
+# The book-wide outputs' manifest (grabar-ocr dev/ocr_eval/outputs.py)
+books/*/outputs.jsonl linguist-generated=true
+books/*/data/ocr_outputs/** linguist-generated=true
+
+# OCR engine and correction outputs
+books/*/data/ocr_predictions/** linguist-generated=true
+
+# Line-segmentation survey: per-engine page outputs (reviews/ are human, left visible)
+books/*/data/lineseg_survey/*/pages/** linguist-generated=true
+books/*/data/lineseg_survey/paddle-filled/baseline_sha256.json linguist-generated=true
+
+# The layout: verified lines and the region store, written by the review tools
+books/*/data/verified_lines/** linguist-generated=true
+books/*/data/regions/** linguist-generated=true
+
+# Drop-cap lines and their capitals' boxes
+books/*/data/drop_caps/** linguist-generated=true
+
+# The Great Paschal table's text (the Տօնացոյց's p.641)
+books/*/data/paschal_table/** linguist-generated=true
+
+# The labeler's corrections export, one file per page
+books/*/data/corrections/** linguist-generated=true
+
+# The machine draft
+books/*/draft/** linguist-generated=true
+books/*/corpus/book.grabar.draft.md linguist-generated=true
+books/*/corpus/book.grabar.draft.certainty.json linguist-generated=true
+
+# The built deliverable. Only the generated files: README, STRUCTURE, GLOSSARY, ERRATA,
+# TYPOS and book.*.corrected.md are hand-maintained.
+books/*/corpus/book.grabar.md linguist-generated=true
+books/*/corpus/book.english.md linguist-generated=true
+books/*/corpus/manifest.json linguist-generated=true
+books/*/corpus/pages/** linguist-generated=true
+
+# Rendered reports
+books/*/reports/*.html linguist-generated=true
+books/*/reports/*.csv linguist-generated=true

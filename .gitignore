@@ -1,0 +1,10 @@
+# grabar-chashots' patterns, under each book's folder: data the code writes and can
+# rewrite, or that is too big for git (PDFs, renders, crops, the other segmenters'
+# outputs, run scratch). grabar-ocr's books.public_check (rule 6) refuses what slips past.
+.DS_Store
+__pycache__/
+/books/*/runs/
+/books/*/dev/
+/books/*/data/pages/
+/books/*/data/lineseg_survey/*
+!/books/*/data/lineseg_survey/paddle-filled/
