@@ -8,3 +8,7 @@ __pycache__/
 /books/*/data/pages/
 /books/*/data/lineseg_survey/*
 !/books/*/data/lineseg_survey/paddle-filled/
+# Before the Ճաշոց's final release its baseline pages carry an engine's reading of each
+# line (R1): kept here locally for the layout tools, never committed. The final release
+# removes this line (grabar-ocr docs/backlog/multi_book_repo.md, D3.1, D3-5).
+/books/chashots/data/lineseg_survey/paddle-filled/pages/
