@@ -1,0 +1,10 @@
+# Data the code writes and can rewrite, or that is too big for git: PDFs, renders, crops,
+# the other segmenters' outputs, run scratch. Committed: the paddle-filled baseline and its
+# reviews, the layout (verified_lines/, regions/), drop_caps/, draft/.
+.DS_Store
+__pycache__/
+/runs/
+/dev/
+/data/pages/
+/data/lineseg_survey/*
+!/data/lineseg_survey/paddle-filled/

@@ -1,0 +1,3 @@
+# Written by grabar-ocr books/publish.py.
+id = "chashots"
+code_commit = "80d36ca0a272f655a9022576eed10313321c89d3"  # the grabar-ocr commit it was last written from

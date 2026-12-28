@@ -1,0 +1,23 @@
+{
+ "schema": 2,
+ "page": 425,
+ "status": "verified",
+ "baseline": {
+  "tool": "paddle-filled",
+  "sha256": "4b467c8f30836573bb79f13ca6d3d1283af194a93b6db6a8733d20fa717273a5"
+ },
+ "ops": [
+  {"op": "reshape", "line": "line_001", "boundary": [[498.0, 501.0], [498.0, 504.0], [510.0, 504.0], [510.0, 487.0], [497.0, 487.0], [497.0, 501.0]], "auto": true}
+ ],
+ "section_titles": [],
+ "ids": {
+  "line_001": "p425.001"
+ },
+ "retired": {},
+ "retired_keys": {},
+ "next_seq": 2,
+ "id_cuts": {},
+ "verified_at": "2026-12-22T19:53:44+00:00",
+ "updated_at": "2026-12-22T19:53:44+00:00",
+ "revision": 2
+}

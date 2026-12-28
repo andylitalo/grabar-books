@@ -1,0 +1,89 @@
+{
+  "format": "grabar-ocr audit plan",
+  "version": 1,
+  "layout": "chashots-2026",
+  "cycle": "cycle1",
+  "recorded": "2026-12-23",
+  "decided": "maintainer, 2026-12-23 (grabar-ocr docs/backlog/second_book.md, step 4: the ten recommendations, all accepted)",
+  "doc": "grabar-ocr docs/backlog/second_book.md, step 4; the Տօնացոյց's plan for the format (docs/phase_11_ocr_comparison.md, \"Fixed at the book-wide run\")",
+  "freeze": {
+    "path": "data/freezes/chashots-2026-cycle1.jsonl",
+    "sha256": "b7b093af4fd458a21e2af2a1c43b169dfa9600c075cec07b9dd4e06e799679ea"
+  },
+  "alpha": 0.05,
+  "groups": {
+    "consensus": {
+      "n": 60430,
+      "n_frozen": 60430,
+      "rounds": [
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.7,
+        1.0
+      ],
+      "alpha": 0.025
+    },
+    "flagged": {
+      "n": 12373,
+      "n_frozen": 12373,
+      "rounds": [
+        0.1,
+        0.25,
+        0.5,
+        0.7,
+        1.0
+      ],
+      "stretch": [
+        0.7,
+        1.0
+      ],
+      "alpha": 0.015
+    }
+  },
+  "n_basis": "exact, from the groups file (dev/ocr_eval/gemini_engine.py: one Gemini reading, with the ՚ի rule and the book's abbreviation mark (\" read as ՛՛), equal to a raw engine's; fallback and unread lines flagged; maintainer, 2026-12-23), on the layout without its decorations and sheet signatures. The Ճաշոց has no capital check, so load moves no line: n = n_frozen",
+  "catch_rate": {
+    "alpha": 0.01,
+    "looks": 11,
+    "strata": [
+      "single",
+      "multi"
+    ],
+    "bound_uses": "lowest over all strata"
+  },
+  "plants": {
+    "rates": {
+      "single": 0.04,
+      "multi": 0.04
+    },
+    "changes": []
+  },
+  "release_bar": {
+    "bar": 0.005,
+    "counted_on": "letters"
+  },
+  "release_bar_note": "maintainer, 2026-12-23: 0.5% of the book's lines on its 95% bound, a line counted wrong when its letters differ (grabar_shared.text.letters: punctuation, accents, the abbreviation mark and ՚ dropped; case and spelling count), the exact-text bound reported beside it. The book's own (docs/backlog/second_book.md, section 3), never pooled with the Տօնացոյց's",
+  "stage0": {
+    "consensus": {
+      "wrong_rate": 0.0636,
+      "upper95": 0.116,
+      "source": "the book-wide run (2026-12-22) as the labeler shows it: the prefill (Gemini carbon jv4 low-res with the groups' rules) on the pilot's typed lines in the group after load, 7 of 110 wrong (exact, the ՚ի-rule comparison of typed.Typed.wrong; one-sided 95% Clopper-Pearson upper bound); letters only, 1 of 110. GRABAR_BOOK=chashots uv run python -m dev.ocr_eval.audit_plan --stage0 --bundle DIR",
+      "letters": {
+        "wrong_rate": 0.0091,
+        "upper95": 0.042
+      }
+    },
+    "flagged": {
+      "wrong_rate": 0.1579,
+      "upper95": 0.288,
+      "source": "as consensus: 6 of 38 wrong; letters only, 1 of 38",
+      "letters": {
+        "wrong_rate": 0.0263,
+        "upper95": 0.119
+      }
+    }
+  },
+  "stage0_note": "Each group's share of wrong prefills before any review, on the pilot's typed lines (148: the ceiling sample's random picks, practice pages p101 and p520 among them), unweighted. DIR is a seed bundle of every page (labeler_app/seed/build.py); the command prints counts only. Most consensus errors are marks both readers drop (՛ ՞ and punctuation): letters only, 1 of 110.",
+  "reading": "alpha per look is a group's alpha / len(rounds), and catch_rate.alpha / looks for each stratum's c_L; every bound, consensus and flagged, uses the lowest c_L over all strata at that look. plants.changes is append-only: {date, rates, reason}, for reviewers' workload only."
+}

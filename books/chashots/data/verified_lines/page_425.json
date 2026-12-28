@@ -1,0 +1,12 @@
+{
+ "page": 425,
+ "baseline": {"tool": "paddle-filled", "sha256": "4b467c8f30836573bb79f13ca6d3d1283af194a93b6db6a8733d20fa717273a5"},
+ "verified_at": "2026-12-22T19:53:44+00:00",
+ "render": {"width": 2546, "height": 3992},
+ "page_number": null,
+ "section_titles": [],
+ "lines": [
+  {"id": "p425.001", "order": 1, "region": "p425/4755c0d6dbe798ee", "key": "line_001", "boundary": [[498.0, 501.0], [498.0, 504.0], [510.0, 504.0], [510.0, 487.0], [497.0, 487.0], [497.0, 501.0]], "baseline": [[497.0, 499.75], [510.0, 499.75]], "baseline_source": "synthetic", "bbox": [497.0, 487.0, 510.0, 504.0], "source": "hyocr-paddle", "derived_from": ["line_001"], "initial": null}
+ ],
+ "retired": {}
+}

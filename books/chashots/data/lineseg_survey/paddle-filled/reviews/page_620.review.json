@@ -1,0 +1,19 @@
+{
+ "schema": 2,
+ "page": 620,
+ "status": "verified",
+ "baseline": {
+  "tool": "paddle-filled",
+  "sha256": "928b00808f635a7567b80138a8b4836a8cafb51676a5e10588955dc58fa16ed5"
+ },
+ "ops": [],
+ "section_titles": [],
+ "ids": {},
+ "retired": {},
+ "retired_keys": {},
+ "next_seq": 1,
+ "id_cuts": {},
+ "verified_at": "2026-12-22T19:56:25+00:00",
+ "updated_at": "2026-12-22T19:56:25+00:00",
+ "revision": 2
+}
